@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "modalvid"
+version = "0.1.0"
+description = "Interactive Rich CLI and Python client for the Modal Video Conversion & Muxing API"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "httpx>=0.28.1",
+    "platformdirs>=4.0",
+    "pydantic>=2.10",
+    "rich>=14.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "respx>=0.22",
+]
+
+[project.scripts]
+modalvid = "modalvid.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/modalvid"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
